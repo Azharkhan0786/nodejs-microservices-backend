@@ -11,6 +11,20 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "joi": "^18.2.3"
+    "@prisma/client": "^7.8.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "joi": "^18.2.3",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "prisma": "^6.19.3"
+  },
+  "lavamoat": {
+    "allowScripts": {
+      "prisma": false,
+      "prisma>@prisma/engines": false
+    }
   }
 }
