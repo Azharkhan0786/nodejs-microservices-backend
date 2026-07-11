@@ -1,4 +1,4 @@
-import {ApiResponse} from "../types"
+import {ApiResponse, ServiceError} from "../types"
 
 export function createApiResponse<T>(
   success: boolean,
@@ -12,4 +12,14 @@ export function createApiResponse<T>(
     data,
     error,
   };
+}
+
+
+export function createServiceError(
+  message:string,
+  statusCode:number,
+  code?:string,
+  details?:string,
+) :ServiceError{
+  return new ServiceError(message, statusCode, code, details);
 }

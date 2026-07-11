@@ -12,3 +12,29 @@ export interface ApiResponse<T> {
     error?:string;
     errors?:Record<string, string[]>;
 }
+
+export interface AuthTokens{
+    accessToken:string;
+    refreshToke:string;
+}
+
+export interface JWTPayload{
+    userId:string;
+    email:string;
+    iat:string;
+    exp:string;
+}
+
+export class ServiceError extends Error{
+    statusCode:number;
+    code?:string;
+    details:string;
+
+    constructor(message: string, statusCode: number, code?: string, details?: string) {
+        super(message);
+        this.name = "ServiceError";
+        this.statusCode = statusCode;
+        this.code = code;
+        this.details = details || "";
+    }
+}
